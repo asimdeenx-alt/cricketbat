@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Design tokens — ZSI
+   Change brand colours here; every component reads these tokens.
+---------------------------------------------------------------- */
+@theme {
+  --color-navy: #06152d;
+  --color-navy-deep: #020c1b;
+  --color-navy-soft: #0d2242;
+  --color-navy-line: #1b3157;
+  --color-brand: #ff9500;
+  --color-brand-dark: #e98500;
+  --color-brand-tint: #fff4e5;
+  --color-surface: #f7f8fa;
+  --color-placeholder: #eef0f3;
+  --color-ink: #101828;
+  --color-muted: #667085;
+  --color-line: #e4e7ec;
+  --color-success: #12805c;
+  --color-danger: #c4320a;
+
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-lift: 0 12px 28px -10px rgb(6 21 45 / 0.22);
+
+  --animate-hero-in: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Keep content clear of the sticky header when Next.js scrolls a new page
+     (or an #anchor) into view. Larger than the header, so page loads land at the very top. */
+  scroll-padding-top: 140px;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[15px] font-semibold leading-none transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand text-navy-deep hover:bg-brand-dark;
+  }
+  .btn-dark {
+    @apply bg-navy text-white hover:bg-navy-soft;
+  }
+  .btn-outline {
+    @apply border border-line bg-white text-ink hover:border-ink;
+  }
+  .btn-ghost-light {
+    @apply border border-white/25 text-white hover:border-white/60;
+  }
+  .btn-lg {
+    @apply px-7 py-4 text-base;
+  }
+  .btn-sm {
+    @apply px-3.5 py-2.5 text-sm;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .field {
+    @apply block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/70 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-brand/30;
+  }
+  .field-error {
+    @apply mt-1 text-sm text-danger;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-danger;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+  .section-title {
+    @apply font-display text-[28px] font-bold leading-tight tracking-tight text-ink sm:text-[34px];
+  }
+
+  /* Long-form content (policies, about) */
+  .prose-content {
+    @apply max-w-3xl text-[16px] leading-7 text-ink/85;
+  }
+  .prose-content h2 {
+    @apply mt-10 mb-3 font-display text-2xl font-bold text-ink;
+  }
+  .prose-content h3 {
+    @apply mt-6 mb-2 text-lg font-semibold text-ink;
+  }
+  .prose-content p {
+    @apply mb-4;
+  }
+  .prose-content ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5;
+  }
+  .prose-content a {
+    @apply font-medium text-navy underline decoration-brand decoration-2 underline-offset-2;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Stadium-inspired hero backdrop: floodlight glows + boundary rings, CSS only */
+  .stadium-bg {
+    background:
+      radial-gradient(55% 60% at 8% -12%, rgb(255 255 255 / 0.11), transparent 62%),
+      radial-gradient(45% 55% at 96% -14%, rgb(255 255 255 / 0.09), transparent 62%),
+      radial-gradient(90% 60% at 70% 115%, rgb(255 149 0 / 0.07), transparent 65%),
+      var(--color-navy-deep);
+  }
+}
